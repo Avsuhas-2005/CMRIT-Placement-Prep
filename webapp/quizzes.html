@@ -1,0 +1,528 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quizzes | CMRIT Placement Prep</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .quiz-section {
+            max-width: 1100px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+
+        .quiz-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .quiz-heading h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .level-selector {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 25px 0 30px;
+        }
+
+        .level-btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            background: #e8e8e8;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .level-btn.active {
+            background: #263b80;
+            color: white;
+        }
+
+        .quiz-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .quiz-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+            border: 1px solid #e5e9f5;
+        }
+
+        .quiz-card h3 {
+            margin-bottom: 10px;
+            color: #263b80;
+        }
+
+        .quiz-card p {
+            color: #666;
+            margin-bottom: 18px;
+        }
+
+        .quiz-card button {
+            background: #263b80;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .quiz-card button:hover,
+        .level-btn:hover {
+            opacity: 0.85;
+        }
+
+        .quiz-area {
+            margin-top: 35px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .subject-heading {
+            color: #263b80;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .quiz-heading h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        CMRIT <span>Placement Prep</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="aptitude.html">Aptitude</a>
+        <a href="coding.html">Coding</a>
+        <a href="quizzes.html">Quizzes</a>
+        <a href="technical.html">Technical</a>
+        <a href="verbal.html">Verbal</a>
+    </nav>
+</header>
+
+<main class="quiz-section">
+
+    <div class="quiz-heading">
+        <span class="section-tag">PLACEMENT PREPARATION</span>
+        <h1>Practice Quizzes</h1>
+        <p>Select a subject, level and topic to begin practising.</p>
+    </div>
+
+    <!-- SUBJECT SELECTION -->
+
+    <div class="level-selector" id="subject-selector">
+
+        <button class="level-btn active"
+                onclick="showSubject('verbal', this)">
+            Verbal Ability
+        </button>
+
+        <button class="level-btn"
+                onclick="showSubject('aptitude', this)">
+            Aptitude
+        </button>
+
+    </div>
+
+
+    <!-- ================= VERBAL SECTION ================= -->
+
+    <div id="verbal-section">
+
+        <h2 class="subject-heading">Verbal Ability Quizzes</h2>
+
+        <div class="level-selector" id="verbal-level-selector">
+
+            <button class="level-btn active"
+                    onclick="showLevel('L3', this, 'verbal')">
+                L3
+            </button>
+
+            <button class="level-btn"
+                    onclick="showLevel('L4', this, 'verbal')">
+                L4
+            </button>
+
+        </div>
+
+        <!-- VERBAL L3 -->
+
+        <div id="L3" class="quiz-grid">
+
+            <div class="quiz-card">
+                <h3>One Word Substitution</h3>
+                <p>Practise replacing phrases with suitable single words.</p>
+                <button onclick="startQuiz('L3-1')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Prefixes, Suffixes and Root Words</h3>
+                <p>Understand word formation and vocabulary.</p>
+                <button onclick="startQuiz('L3-2')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Organizing Paragraphs</h3>
+                <p>Practise arranging sentences in a logical order.</p>
+                <button onclick="startQuiz('L3-3')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Analogies</h3>
+                <p>Identify relationships between pairs of words.</p>
+                <button onclick="startQuiz('L3-4')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Articles</h3>
+                <p>Practise the correct usage of a, an and the.</p>
+                <button onclick="startQuiz('L3-5')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Parajumbles</h3>
+                <p>Arrange jumbled sentences into meaningful paragraphs.</p>
+                <button onclick="startQuiz('L3-6')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Parts of Speech</h3>
+                <p>Identify nouns, verbs, adjectives and other parts of speech.</p>
+                <button onclick="startQuiz('L3-7')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Synonyms and Antonyms</h3>
+                <p>Improve vocabulary using similar and opposite words.</p>
+                <button onclick="startQuiz('L3-8')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Idioms and Phrases</h3>
+                <p>Learn the meanings and usage of common expressions.</p>
+                <button onclick="startQuiz('L3-9')">Start Quiz</button>
+            </div>
+
+        </div>
+
+
+        <!-- VERBAL L4 -->
+
+        <div id="L4" class="quiz-grid hidden">
+
+            <div class="quiz-card">
+                <h3>Statement and Argument</h3>
+                <p>Evaluate arguments based on given statements.</p>
+                <button onclick="startQuiz('L4-1')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Sentence Correction</h3>
+                <p>Identify grammatical errors and correct sentences.</p>
+                <button onclick="startQuiz('L4-2')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Statement and Conclusion</h3>
+                <p>Draw logical conclusions from given statements.</p>
+                <button onclick="startQuiz('L4-3')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Tenses</h3>
+                <p>Practise the correct usage of English tenses.</p>
+                <button onclick="startQuiz('L4-4')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Cause and Effect</h3>
+                <p>Identify cause-and-effect relationships.</p>
+                <button onclick="startQuiz('L4-5')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>Sentence Completion</h3>
+                <p>Complete sentences using logical and contextual clues.</p>
+                <button onclick="startQuiz('L4-6')">Start Quiz</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= APTITUDE SECTION ================= -->
+
+    <div id="aptitude-section" class="hidden">
+
+        <h2 class="subject-heading">Aptitude Quizzes</h2>
+
+        <div class="level-selector" id="aptitude-level-selector">
+
+            <button class="level-btn active"
+                    onclick="showLevel('A1', this, 'aptitude')">
+                A1
+            </button>
+
+            <button class="level-btn"
+                    onclick="showLevel('A2', this, 'aptitude')">
+                A2
+            </button>
+
+            <button class="level-btn"
+                    onclick="showLevel('A3', this, 'aptitude')">
+                A3
+            </button>
+
+        </div>
+
+
+        <!-- APTITUDE A1 -->
+
+        <div id="A1" class="quiz-grid">
+
+            <div class="quiz-card">
+                <h3>A1 – Quiz 1</h3>
+                <p>Number System & Divisibility</p>
+                <button onclick="startQuiz('A1-1')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A1 – Quiz 2</h3>
+                <p>Factors & Factor Counting</p>
+                <button onclick="startQuiz('A1-2')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A1 – Quiz 3</h3>
+                <p>Factor Sums, Products & Perfect Squares</p>
+                <button onclick="startQuiz('A1-3')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A1 – Quiz 4</h3>
+                <p>Unit Digits & Trailing Zeroes</p>
+                <button onclick="startQuiz('A1-4')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A1 – Quiz 5</h3>
+                <p>Mixed A1 IAT Practice</p>
+                <button onclick="startQuiz('A1-5')">Start Quiz</button>
+            </div>
+
+        </div>
+
+
+        <!-- APTITUDE A2 -->
+
+        <div id="A2" class="quiz-grid hidden">
+
+            <div class="quiz-card">
+                <h3>A2 – Quiz 1</h3>
+                <p>Time & Work</p>
+                <button onclick="startQuiz('A2-1')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A2 – Quiz 2</h3>
+                <p>Work Efficiency & Wages</p>
+                <button onclick="startQuiz('A2-2')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A2 – Quiz 3</h3>
+                <p>Pipes & Cisterns</p>
+                <button onclick="startQuiz('A2-3')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A2 – Quiz 4</h3>
+                <p>Profit, Loss, Discounts & Interest</p>
+                <button onclick="startQuiz('A2-4')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A2 – Quiz 5</h3>
+                <p>Direction Sense, Ranking & Family Relations</p>
+                <button onclick="startQuiz('A2-5')">Start Quiz</button>
+            </div>
+
+        </div>
+
+
+        <!-- APTITUDE A3 -->
+
+        <div id="A3" class="quiz-grid hidden">
+
+            <div class="quiz-card">
+                <h3>A3 – Quiz 1</h3>
+                <p>Profit, Loss & Discounts</p>
+                <button onclick="startQuiz('A3-1')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A3 – Quiz 2</h3>
+                <p>Ratio, Proportion & Partnership</p>
+                <button onclick="startQuiz('A3-2')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A3 – Quiz 3</h3>
+                <p>Averages</p>
+                <button onclick="startQuiz('A3-3')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A3 – Quiz 4</h3>
+                <p>Speed, Distance & Time</p>
+                <button onclick="startQuiz('A3-4')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A3 – Quiz 5</h3>
+                <p>Trains & Boats</p>
+                <button onclick="startQuiz('A3-5')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A3 – Quiz 6</h3>
+                <p>Mixtures & Alligation</p>
+                <button onclick="startQuiz('A3-6')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A3 – Quiz 7</h3>
+                <p>Family Relations, Ranking & Ordering</p>
+                <button onclick="startQuiz('A3-7')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A3 – Quiz 8</h3>
+                <p>Probability</p>
+                <button onclick="startQuiz('A3-8')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A3 – Quiz 9</h3>
+                <p>Permutations & Combinations</p>
+                <button onclick="startQuiz('A3-9')">Start Quiz</button>
+            </div>
+
+            <div class="quiz-card">
+                <h3>A3 – Quiz 10</h3>
+                <p>Clocks, Calendars & Data Sufficiency</p>
+                <button onclick="startQuiz('A3-10')">Start Quiz</button>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- QUIZ DISPLAY AREA -->
+
+    <section id="quiz-area" class="quiz-area"></section>
+
+</main>
+
+
+<footer class="aptitude-footer">
+    <p>© 2026 CMRIT Placement Prep. All Rights Reserved.</p>
+</footer>
+
+
+<script src="js/quiz.js"></script>
+
+<script>
+
+    // SWITCH BETWEEN VERBAL AND APTITUDE
+
+    function showSubject(subject, button) {
+
+        document.getElementById("verbal-section")
+            .classList.toggle("hidden", subject !== "verbal");
+
+        document.getElementById("aptitude-section")
+            .classList.toggle("hidden", subject !== "aptitude");
+
+        document.querySelectorAll("#subject-selector button")
+            .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        document.getElementById("quiz-area").innerHTML = "";
+
+        // Reset default level when switching subjects
+
+        if (subject === "verbal") {
+            showLevel(
+                "L3",
+                document.querySelector("#verbal-level-selector button"),
+                "verbal"
+            );
+        } else {
+            showLevel(
+                "A1",
+                document.querySelector("#aptitude-level-selector button"),
+                "aptitude"
+            );
+        }
+    }
+
+
+    // SWITCH BETWEEN LEVELS
+
+    function showLevel(level, button, subject) {
+
+        const levels = subject === "verbal"
+            ? ["L3", "L4"]
+            : ["A1", "A2", "A3"];
+
+        levels.forEach(levelId => {
+            document.getElementById(levelId)
+                .classList.toggle("hidden", levelId !== level);
+        });
+
+        const selectorId = subject === "verbal"
+            ? "verbal-level-selector"
+            : "aptitude-level-selector";
+
+        document.querySelectorAll(`#${selectorId} button`)
+            .forEach(btn => btn.classList.remove("active"));
+
+        button.classList.add("active");
+
+        document.getElementById("quiz-area").innerHTML = "";
+    }
+
+</script>
+
+</body>
+</html>

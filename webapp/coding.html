@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programming Levels P1, P2 and P3 | CMRIT Placement Prep</title>
+
+<style>
+:root {
+  --primary: #2457d6;
+  --primary-dark: #173fa8;
+  --bg: #f4f7fc;
+  --text: #172033;
+  --muted: #64708a;
+  --border: #e1e7f0;
+  --code: #101827;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+header {
+  background: linear-gradient(120deg, #173fa8, #3976ed);
+  color: white;
+  padding: 34px 20px;
+  text-align: center;
+}
+header h1 { margin: 0 0 8px; font-size: 32px; }
+header p { margin: 0; }
+.container { width: min(1100px, 92%); margin: 26px auto 50px; }
+.intro {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 18px 0 24px;
+}
+.toolbar input {
+  flex: 1 1 240px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 15px;
+}
+.filter-btn, .solution-btn {
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.filter-btn { background: #e6ebf5; color: #27334a; }
+.filter-btn.active, .solution-btn {
+  background: var(--primary);
+  color: white;
+}
+.filter-btn.active:hover, .solution-btn:hover {
+  background: var(--primary-dark);
+}
+.section-title { margin: 28px 0 14px; font-size: 23px; }
+.section-title span { font-size: 13px; color: var(--muted); font-weight: normal; }
+.question-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 19px;
+  margin-bottom: 15px;
+  box-shadow: 0 3px 12px rgba(20,40,80,.04);
+}
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+}
+.question-card h3 { margin: 0 0 7px; font-size: 18px; }
+.question-card p { color: var(--muted); margin: 0 0 14px; }
+.tag {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: bold;
+  border-radius: 20px;
+  padding: 4px 10px;
+  background: #e8f6ee;
+  color: #16834a;
+}
+.tag.medium { background: #fff2dc; color: #b56b08; }
+.solution {
+  display: none;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+.solution.open { display: block; }
+.solution h4 { margin: 13px 0 7px; }
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--code);
+  color: #e8eef9;
+  padding: 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+.sample {
+  background: #f0f4fb;
+  border: 1px solid var(--border);
+  color: #26334a;
+  padding: 10px 13px;
+  border-radius: 8px;
+  white-space: pre-wrap;
+}
+.note { color: var(--muted); font-size: 13px; }
+.empty {
+  display: none;
+  padding: 25px;
+  text-align: center;
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  padding: 22px;
+  color: var(--muted);
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  .card-top { display: block; }
+  .tag { display: inline-block; margin-top: 8px; }
+  .question-card { padding: 15px; }
+}
+
+/* Programming level selector cards */
+.levels-section {
+  width: min(1100px, 92%);
+  margin: 28px auto 35px;
+}
+.levels-heading {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.levels-heading h2 {
+  color: #173fa8;
+  margin: 8px 0;
+}
+.levels-heading p {
+  color: var(--muted);
+}
+.levels-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.level-card {
+  padding: 28px 24px;
+  border-radius: 16px;
+  color: white;
+  text-align: center;
+  background: linear-gradient(135deg, #173fa8, #3976ed);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, .16);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.level-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgba(37, 99, 235, .25);
+}
+.level-card.python {
+  background: linear-gradient(135deg, #134e4a, #047857, #10b981);
+}
+.level-icon {
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+.level-label {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.16);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.level-card h3 {
+  margin: 15px 0 10px;
+  font-size: 22px;
+  color: white;
+}
+.level-card p {
+  color: #e0ecff;
+  margin-bottom: 18px;
+}
+.level-card.python p {
+  color: #d1fae5;
+}
+.level-link {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 25px;
+  background: white;
+  color: #2457d6;
+  text-decoration: none;
+  font-weight: bold;
+}
+.level-card.python .level-link {
+  color: #047857;
+}
+.level-link:hover {
+  background: #eaf1ff;
+}
+@media (max-width: 600px) {
+  .levels-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html" class="back-home">← Back to Home</a>
+  <h1>Programming Practice – P1, P2 &amp; P3</h1>
+  <p>C and Python programming practice for CMRIT students</p>
+</header>
+
+
+<section class="levels-section">
+  <div class="levels-heading">
+    <p class="tagline">PLACEMENT PROGRAMMING</p>
+    <h2>Choose Your Programming Level</h2>
+    <p>Select a level to open its practice materials.</p>
+  </div>
+
+  <div class="levels-grid">
+    <div class="level-card">
+      <div class="level-icon">💻</div>
+      <span class="level-label">LEVEL P1</span>
+      <h3>C Programming</h3>
+      <p>Beginner-friendly C programs with explanations and sample input/output.</p>
+      <a href="#p1-content" class="level-link">Explore P1 Programs ↓</a>
+    </div>
+
+    <div class="level-card python">
+      <div class="level-icon">🐍</div>
+      <span class="level-label">LEVEL P2</span>
+      <h3>Python Programming</h3>
+      <p>Python practice questions with complete programs and sample input/output.</p>
+      <a href="#p2-content" class="level-link">Explore P2 Programs ↓</a>
+    </div>
+
+    <div class="level-card python">
+      <div class="level-icon">🐍</div>
+      <span class="level-label">LEVEL P3</span>
+      <h3>Python Programming</h3>
+      <p>Open the P3 Python coding questions, programs, and study materials.</p>
+      <a href="https://drive.google.com/drive/folders/1d0PPYUObQIPJE8L7fL4erSVgVoQ2oArR?usp=drive_link"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="level-link">Explore P3 Materials ↗</a>
+    </div>
+  </div>
+</section>
+
+<main class="container" id="p1-content">
+
+<h2 class="section-title">P1 – C Programming <span>Practice questions and solutions</span></h2>
+
+<section class="intro">
+  <strong>About this section</strong>
+  <p>
+    Practice the P1 C programming syllabus with beginner-friendly
+    explanations, complete C programs, and sample input/output.
+    Select a level or search for a topic, then click Show Solution.
+  </p>
+  <p class="note">
+    Note: Days conversion uses 365 days per year and 30 days per month.
+    The grade boundaries are example values; change them if your
+    college uses a different grading scheme.
+  </p>
+</section>
+
+<div class="toolbar">
+  <input id="searchBox" type="search"
+    placeholder="Search questions (e.g. prime, factorial, pattern)...">
+  <button class="filter-btn active" data-filter="All">All questions</button>
+  <button class="filter-btn" data-filter="Easy">Easy</button>
+  <button class="filter-btn" data-filter="Medium">Medium</button>
+</div>
+
+<div id="questionList"></div>
+<div class="empty" id="emptyMessage">No questions match your search.</div>
+
+<section id="p2-content">
+  <h2 class="section-title">P2 – Python Programming <span>16 practice questions and solutions</span></h2>
+  <section class="intro">
+    <strong>About this section</strong>
+    <p>Practice Python programming with complete solutions, explanations, sample inputs and sample outputs.</p>
+  </section>
+  <div class="toolbar">
+    <input id="pythonSearch" type="search" placeholder="Search Python questions...">
+  </div>
+  <div id="p2Questions"></div>
+</section>
+
+</main>
+
+<footer>CMRIT Placement Prep · P1 C Programming</footer>
+
+<script>
+
+const questions = [{
+level:"Easy",
+title:"Convert days into years, months and days",
+desc:"Assume 1 year = 365 days and 1 month = 30 days.",
+code:`#include <stdio.h>
+int main(void) {
+    int totalDays, years, months, days;
+
+    printf("Enter total days: ");
+    scanf("%d", &totalDays);
+
+    years = totalDays / 365;
+    totalDays %= 365;
+    months = totalDays / 30;
+    days = totalDays % 30;
+
+    printf("%d year(s), %d month(s), %d day(s)\\n",
+           years, months, days);
+    return 0;
+}`,
+sampleInput:"400",
+sampleOutput:"1 year(s), 1 month(s), 5 day(s)"
+},{
+level:"Easy",
+title:"Temperature conversion",
+desc:"Convert Fahrenheit to Celsius or Celsius to Fahrenheit.",
+code:`#include <stdio.h>
+int main(void) {
+    int choice;
+    float temp, result;
+
+    printf("1. Fahrenheit to Celsius\\n");
+    printf("2. Celsius to Fahrenheit\\n");
+    printf("Enter choice: ");
+    scanf("%d", &choice);
+
+    printf("Enter temperature: ");
+    scanf("%f", &temp);
+
+    if (choice == 1) {
+        result = (temp - 32) * 5.0 / 9.0;
+        printf("Celsius = %.2f\\n", result);
+    } else if (choice == 2) {
+        result = (temp * 9.0 / 5.0) + 32;
+        printf("Fahrenheit = %.2f\\n", result);
+    } else {
+        printf("Invalid choice\\n");
+    }
+    return 0;
+}`,
+sampleInput:"Choice: 1, Temperature: 98.6",
+sampleOutput:"Celsius = 37.00"
+},
+{
+level:"Easy",
+title:"Sum of even numbers and product of odd numbers",
+desc:"Accept ten numbers and calculate the sum of even numbers and product of odd numbers.",
+code:`#include <stdio.h>
+int main(void) {
+    int n, i, sumEven = 0, hasOdd = 0;
+    long long productOdd = 1;
+
+    printf("Enter 10 numbers:\\n");
+
+    for (i = 1; i <= 10; i++) {
+        scanf("%d", &n);
+
+        if (n % 2 == 0)
+            sumEven += n;
+        else {
+            productOdd *= n;
+            hasOdd = 1;
+        }
+    }
+
+    printf("Sum of even numbers = %d\\n", sumEven);
+
+    if (hasOdd)
+        printf("Product of odd numbers = %lld\\n", productOdd);
+    else
+        printf("No odd numbers were entered.\\n");
+
+    return 0;
+}`,
+sampleInput:"1 2 3 4 5 6 7 8 9 10",
+sampleOutput:"Sum of even numbers = 30\nProduct of odd numbers = 945"
+},
+{
+level:"Easy",
+title:"Multiplication table",
+desc:"Generate the multiplication table of a given number.",
+code:`#include <stdio.h>
+int main(void) {
+    int n, i;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for (i = 1; i <= 10; i++)
+        printf("%d x %d = %d\\n", n, i, n * i);
+
+    return 0;
+}`,
+sampleInput:"5",
+sampleOutput:"5 x 1 = 5 ... 5 x 10 = 50"
+},
+{
+level:"Easy",
+title:"Calculate simple interest",
+desc:"Formula: SI = (Principal × Rate × Time) / 100.",
+code:`#include <stdio.h>
+int main(void) {
+    float principal, rate, time, si;
+
+    printf("Enter principal, rate and time: ");
+    scanf("%f %f %f", &principal, &rate, &time);
+
+    si = (principal * rate * time) / 100;
+
+    printf("Simple Interest = %.2f\\n", si);
+    return 0;
+}`,
+sampleInput:"1000 5 2",
+sampleOutput:"Simple Interest = 100.00"
+},
+{
+level:"Easy",
+title:"Swap two numbers using a third variable",
+desc:"Exchange the values of two numbers using a temporary variable.",
+code:`#include <stdio.h>
+int main(void) {
+    int a, b, temp;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    temp = a;
+    a = b;
+    b = temp;
+
+    printf("After swapping: a = %d, b = %d\\n", a, b);
+    return 0;
+}`,
+sampleInput:"10 20",
+sampleOutput:"After swapping: a = 20, b = 10"
+},
+{
+level:"Easy",
+title:"Find quotient and remainder",
+desc:"Find quotient and remainder after division.",
+code:`#include <stdio.h>
+int main(void) {
+    int dividend, divisor;
+
+    printf("Enter dividend and divisor: ");
+    scanf("%d %d", &dividend, &divisor);
+
+    if (divisor == 0) {
+        printf("Division by zero is not allowed.\\n");
+    } else {
+        printf("Quotient = %d\\n", dividend / divisor);
+        printf("Remainder = %d\\n", dividend % divisor);
+    }
+    return 0;
+}`,
+sampleInput:"17 5",
+sampleOutput:"Quotient = 3\nRemainder = 2"
+},{
+level:"Easy",
+title:"Area and circumference of a circle",
+desc:"Area = πr² and circumference = 2πr.",
+code:`#include <stdio.h>
+int main(void) {
+    float radius, area, circumference;
+    const float PI = 3.14159f;
+
+    printf("Enter radius: ");
+    scanf("%f", &radius);
+
+    area = PI * radius * radius;
+    circumference = 2 * PI * radius;
+
+    printf("Area = %.2f\\n", area);
+    printf("Circumference = %.2f\\n", circumference);
+    return 0;
+}`,
+sampleInput:"7",
+sampleOutput:"Area = 153.94\nCircumference = 43.98"
+},{
+level:"Easy",
+title:"Largest of three numbers",
+desc:"Find the largest among three numbers.",
+code:`#include <stdio.h>
+int main(void) {
+    int a, b, c, largest;
+
+    printf("Enter three numbers: ");
+    scanf("%d %d %d", &a, &b, &c);
+
+    largest = a;
+    if (b > largest) largest = b;
+    if (c > largest) largest = c;
+
+    printf("Largest = %d\\n", largest);
+    return 0;
+}`,
+sampleInput:"12 35 20",
+sampleOutput:"Largest = 35"
+},
+{
+level:"Easy",
+title:"Student grade calculator",
+desc:"Example scale: 90+ A, 80+ B, 70+ C, 60+ D, below 60 F.",
+code:`#include <stdio.h>
+int main(void) {
+    float marks;
+
+    printf("Enter marks (0 to 100): ");
+    scanf("%f", &marks);
+
+    if (marks < 0 || marks > 100)
+        printf("Invalid marks\\n");
+    else if (marks >= 90)
+        printf("Grade A\\n");
+    else if (marks >= 80)
+        printf("Grade B\\n");
+    else if (marks >= 70)
+        printf("Grade C\\n");
+    else if (marks >= 60)
+        printf("Grade D\\n");
+    else
+        printf("Grade F\\n");
+
+    return 0;
+}`,
+sampleInput:"85",
+sampleOutput:"Grade B"
+},
+{
+level:"Easy",
+title:"Convert kilometres into metres and centimetres",
+desc:"1 kilometre = 1000 metres = 100000 centimetres.",
+code:`#include <stdio.h>
+int main(void) {
+    float km;
+
+    printf("Enter distance in kilometres: ");
+    scanf("%f", &km);
+
+    printf("Metres = %.2f\\n", km * 1000);
+    printf("Centimetres = %.2f\\n", km * 100000);
+
+    return 0;
+}`,
+sampleInput:"2.5",
+sampleOutput:"Metres = 2500.00\nCentimetres = 250000.00"
+},
+{
+level:"Easy",
+title:"Area and perimeter of a rectangle",
+desc:"Calculate area and perimeter using length and breadth.",
+code:`#include <stdio.h>
+int main(void) {
+    float length, breadth;
+
+    printf("Enter length and breadth: ");
+    scanf("%f %f", &length, &breadth);
+
+    printf("Area = %.2f\\n", length * breadth);
+    printf("Perimeter = %.2f\\n", 2 * (length + breadth));
+
+    return 0;
+}`,
+sampleInput:"8 5",
+sampleOutput:"Area = 40.00\nPerimeter = 26.00"
+},
+{
+level:"Easy",
+title:"Check whether a number is even or odd",
+desc:"Use the modulus operator to check divisibility by 2.",
+code:`#include <stdio.h>
+int main(void) {
+    int n;
+
+    printf("Enter an integer: ");
+    scanf("%d", &n);
+
+    if (n % 2 == 0)
+        printf("%d is even\\n", n);
+    else
+        printf("%d is odd\\n", n);
+
+    return 0;
+}`,
+sampleInput:"13",
+sampleOutput:"13 is odd"
+},
+{
+level:"Easy",
+title:"Average of five numbers",
+desc:"Read five numbers and calculate their average.",
+code:`#include <stdio.h>
+int main(void) {
+    float n, sum = 0;
+    int i;
+
+    printf("Enter five numbers: ");
+    for (i = 0; i < 5; i++) {
+        scanf("%f", &n);
+        sum += n;
+    }
+
+    printf("Average = %.2f\\n", sum / 5);
+    return 0;
+}`,
+sampleInput:"10 20 30 40 50",
+sampleOutput:"Average = 30.00"
+},
+{
+level:"Easy",
+title:"Calculate age in months",
+desc:"Convert age in years into months.",
+code:`#include <stdio.h>
+int main(void) {
+    int years;
+
+    printf("Enter age in years: ");
+    scanf("%d", &years);
+
+    printf("Age in months = %d\\n", years * 12);
+    return 0;
+}`,
+sampleInput:"20",
+sampleOutput:"Age in months = 240"
+},{
+level:"Medium",
+title:"Multiply Two Numbers Using Repeated Addition",
+desc:"Multiply two integers without using the multiplication operator.",
+code:`#include <stdio.h>
+
+int main() {
+    int a, b, result = 0;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    for (int i = 0; i < b; i++) {
+        result += a;
+    }
+
+    printf("Product = %d", result);
+    return 0;
+}`,
+sampleInput:"5 4",
+sampleOutput:"Product = 20"
+},
+{
+level:"Medium",
+title:"Palindrome Number",
+desc:"Check whether a number reads the same forward and backward.",
+code:`#include <stdio.h>
+
+int main() {
+    int n, original, reverse = 0, digit;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    original = n;
+
+    while (n > 0) {
+        digit = n % 10;
+        reverse = reverse * 10 + digit;
+        n /= 10;
+    }
+
+    if (original == reverse)
+        printf("Palindrome");
+    else
+        printf("Not Palindrome");
+
+    return 0;
+}`,
+sampleInput:"121",
+sampleOutput:"Palindrome"
+},
+{
+level:"Medium",
+title:"Armstrong Number",
+desc:"Check whether a number equals the sum of the cubes of its digits.",
+code:`#include <stdio.h>
+
+int main() {
+    int n, original, digit, sum = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    original = n;
+
+    while (n > 0) {
+        digit = n % 10;
+        sum += digit * digit * digit;
+        n /= 10;
+    }
+
+    if (sum == original)
+        printf("Armstrong Number");
+    else
+        printf("Not an Armstrong Number");
+
+    return 0;
+}`,
+sampleInput:"153",
+sampleOutput:"Armstrong Number"
+},
+{
+level:"Medium",
+title:"Prime Number",
+desc:"Check whether a given integer is a prime number.",
+code:`#include <stdio.h>
+
+int main() {
+    int n, prime = 1;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n <= 1)
+        prime = 0;
+
+    for (int i = 2; i * i <= n; i++) {
+        if (n % i == 0) {
+            prime = 0;
+            break;
+        }
+    }
+
+    if (prime)
+        printf("Prime Number");
+    else
+        printf("Not a Prime Number");
+
+    return 0;
+}`,
+sampleInput:"7",
+sampleOutput:"Prime Number"
+},
+{
+level:"Medium",
+title:"Fibonacci Sequence",
+desc:"Print the first N terms of the Fibonacci sequence.",
+code:`#include <stdio.h>
+
+int main() {
+    int n, a = 0, b = 1, next;
+
+    printf("Enter number of terms: ");
+    scanf("%d", &n);
+
+    for (int i = 0; i < n; i++) {
+        printf("%d ", a);
+        next = a + b;
+        a = b;
+        b = next;
+    }
+
+    return 0;
+}`,
+sampleInput:"7",
+sampleOutput:"0 1 1 2 3 5 8"
+},{
+level:"Medium",
+title:"Factorial of a Number",
+desc:"Calculate the factorial of a number between 0 and 20.",
+code:`#include <stdio.h>
+
+int main() {
+    int n;
+    unsigned long long fact = 1;
+
+    printf("Enter a number (0-20): ");
+    scanf("%d", &n);
+
+    if (n < 0 || n > 20) {
+        printf("Invalid input");
+        return 0;
+    }
+
+    for (int i = 1; i <= n; i++) {
+        fact *= i;
+    }
+
+    printf("Factorial = %llu", fact);
+    return 0;
+}`,
+sampleInput:"5",
+sampleOutput:"Factorial = 120"
+},
+{
+level:"Medium",
+title:"Reverse a Number",
+desc:"Reverse the digits of an integer.",
+code:`#include <stdio.h>
+
+int main() {
+    int n, reverse = 0, digit;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    while (n != 0) {
+        digit = n % 10;
+        reverse = reverse * 10 + digit;
+        n /= 10;
+    }
+
+    printf("Reversed number = %d", reverse);
+    return 0;
+}`,
+sampleInput:"1234",
+sampleOutput:"Reversed number = 4321"
+},
+{
+level:"Medium",
+title:"Print Star Triangle",
+desc:"Print a right-angled triangle using stars.",
+code:`#include <stdio.h>
+
+int main() {
+    int n;
+
+    printf("Enter number of rows: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            printf("* ");
+        }
+        printf("\\n");
+    }
+
+    return 0;
+}`,
+sampleInput:"4",
+sampleOutput:"* \n* * \n* * * \n* * * *"
+},
+{
+level:"Medium",
+title:"Print Number Triangle",
+desc:"Print a triangle where each row contains numbers from 1 to the row number.",
+code:`#include <stdio.h>
+
+int main() {
+    int n;
+
+    printf("Enter number of rows: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        for (int j = 1; j <= i; j++) {
+            printf("%d ", j);
+        }
+        printf("\\n");
+    }
+
+    return 0;
+}`,
+sampleInput:"4",
+sampleOutput:"1 \n1 2 \n1 2 3 \n1 2 3 4"
+},
+{
+level:"Medium",
+title:"Sum of Natural Numbers",
+desc:"Calculate the sum of the first N natural numbers using a loop.",
+code:`#include <stdio.h>
+
+int main() {
+    int n, sum = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i <= n; i++) {
+        sum += i;
+    }
+
+    printf("Sum = %d", sum);
+    return 0;
+}`,
+sampleInput:"10",
+sampleOutput:"Sum = 55"
+},{
+level:"Medium",
+title:"GCD and LCM of Two Numbers",
+desc:"Find the Greatest Common Divisor and Least Common Multiple of two integers.",
+code:`#include <stdio.h>
+
+int main() {
+    int a, b, x, y, gcd, lcm;
+
+    printf("Enter two positive numbers: ");
+    scanf("%d %d", &a, &b);
+
+    x = a;
+    y = b;
+
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+
+    gcd = a;
+    lcm = (x * y) / gcd;
+
+    printf("GCD = %d\\n", gcd);
+    printf("LCM = %d", lcm);
+
+    return 0;
+}`,
+sampleInput:"12 18",
+sampleOutput:"GCD = 6\nLCM = 36"
+},
+{
+level:"Medium",
+title:"Count and Sum of Digits",
+desc:"Count the digits in a number and calculate their sum.",
+code:`#include <stdio.h>
+
+int main() {
+    int n, digit, count = 0, sum = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    if (n == 0)
+        count = 1;
+
+    while (n != 0) {
+        digit = n % 10;
+        sum += digit;
+        count++;
+        n /= 10;
+    }
+
+    printf("Number of digits = %d\\n", count);
+    printf("Sum of digits = %d", sum);
+
+    return 0;
+}`,
+sampleInput:"1234",
+sampleOutput:"Number of digits = 4\nSum of digits = 10"
+},
+{
+level:"Medium",
+title:"Perfect Number",
+desc:"Check whether a number equals the sum of its proper divisors.",
+code:`#include <stdio.h>
+
+int main() {
+    int n, sum = 0;
+
+    printf("Enter a number: ");
+    scanf("%d", &n);
+
+    for (int i = 1; i < n; i++) {
+        if (n % i == 0)
+            sum += i;
+    }
+
+    if (sum == n && n > 0)
+        printf("Perfect Number");
+    else
+        printf("Not a Perfect Number");
+
+    return 0;
+}`,
+sampleInput:"28",
+sampleOutput:"Perfect Number"
+},
+{
+level:"Medium",
+title:"Second Largest Distinct Element in an Array",
+desc:"Find the second-largest distinct value in an integer array.",
+code:`#include <stdio.h>
+
+int main() {
+    int n, a[100];
+    int largest, second;
+    int found = 0;
+
+    printf("Enter array size: ");
+    scanf("%d", &n);
+
+    if (n < 2 || n > 100) {
+        printf("Invalid array size");
+        return 0;
+    }
+
+    printf("Enter array elements: ");
+    for (int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    largest = a[0];
+
+    for (int i = 1; i < n; i++) {
+        if (a[i] > largest)
+            largest = a[i];
+    }
+
+    for (int i = 0; i < n; i++) {
+        if (a[i] < largest) {
+            if (!found || a[i] > second) {
+                second = a[i];
+                found = 1;
+            }
+        }
+    }
+
+    if (found)
+        printf("Second largest = %d", second);
+    else
+        printf("No distinct second largest element");
+
+    return 0;
+}`,
+sampleInput:"5\n10 20 30 20 15",
+sampleOutput:"Second largest = 20"
+},
+{
+level:"Medium",
+title:"Linear Search in an Array",
+desc:"Search for an element in an array using linear search.",
+code:`#include <stdio.h>
+
+int main() {
+    int n, a[100], key, found = -1;
+
+    printf("Enter array size: ");
+    scanf("%d", &n);
+
+    if (n < 1 || n > 100) {
+        printf("Invalid array size");
+        return 0;
+    }
+
+    printf("Enter array elements: ");
+    for (int i = 0; i < n; i++)
+        scanf("%d", &a[i]);
+
+    printf("Enter element to search: ");
+    scanf("%d", &key);
+
+    for (int i = 0; i < n; i++) {
+        if (a[i] == key) {
+            found = i;
+            break;
+        }
+    }
+
+    if (found != -1)
+        printf("Element found at position %d", found + 1);
+    else
+        printf("Element not found");
+
+    return 0;
+}`,
+sampleInput:"5\n10 20 30 40 50\n30",
+sampleOutput:"Element found at position 3"
+}
+ ];
+
+const cContainer = document.getElementById("questionList");
+const searchInput = document.getElementById("searchBox");
+const emptyMessage = document.getElementById("emptyMessage");
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    }[character]));
+}
+
+function toggleSolution(button) {
+    const solution = button.nextElementSibling;
+    solution.classList.toggle("open");
+    button.textContent = solution.classList.contains("open")
+        ? "Hide Solution" : "Show Solution";
+}
+
+function renderCQuestions() {
+    const searchText = searchInput.value.toLowerCase().trim();
+    const activeButton = document.querySelector(".filter-btn.active");
+    const selectedLevel = activeButton ? activeButton.dataset.filter : "All";
+
+    const filteredQuestions = questions.filter(q => {
+        const matchesSearch = q.title.toLowerCase().includes(searchText) ||
+            q.desc.toLowerCase().includes(searchText);
+        const matchesLevel = selectedLevel === "All" || q.level === selectedLevel;
+        return matchesSearch && matchesLevel;
+    });
+
+    cContainer.innerHTML = filteredQuestions.map(q => `
+        <article class="question-card">
+            <div class="card-top">
+                <div>
+                    <h3>${escapeHTML(q.title)}</h3>
+                    <p>${escapeHTML(q.desc)}</p>
+                </div>
+                <span class="tag ${q.level.toLowerCase()}">${escapeHTML(q.level)}</span>
+            </div>
+            <button class="solution-btn" type="button" onclick="toggleSolution(this)">Show Solution</button>
+            <div class="solution">
+                <h4>Complete C Program</h4>
+                <pre><code>${escapeHTML(q.code)}</code></pre>
+                <h4>Sample Input</h4>
+                <div class="sample">${escapeHTML(q.sampleInput)}</div>
+                <h4>Sample Output</h4>
+                <div class="sample">${escapeHTML(q.sampleOutput)}</div>
+            </div>
+        </article>
+    `).join("");
+
+    emptyMessage.style.display = filteredQuestions.length === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", renderCQuestions);
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+        button.classList.add("active");
+        renderCQuestions();
+    });
+});
+
+renderCQuestions();
+const pythonQuestions = [
+{
+title:"Armstrong Number",
+desc:"Check whether a number is an Armstrong number.",
+code:`n = int(input("Enter a number: "))
+power = len(str(n))
+total = sum(int(digit) ** power for digit in str(n))
+
+if total == n:
+    print("Armstrong Number")
+else:
+    print("Not an Armstrong Number")`,
+sampleInput:"153",
+sampleOutput:"Armstrong Number"
+},
+{
+title:"Perfect Number",
+desc:"Check whether the sum of proper divisors equals the number.",
+code:`n = int(input("Enter a number: "))
+total = 0
+
+for i in range(1, n):
+    if n % i == 0:
+        total += i
+
+if n > 0 and total == n:
+    print("Perfect Number")
+else:
+    print("Not a Perfect Number")`,
+sampleInput:"28",
+sampleOutput:"Perfect Number"
+},
+{
+title:"Palindrome",
+desc:"Check whether a number or word is a palindrome.",
+code:`value = input("Enter a number or word: ")
+
+if value == value[::-1]:
+    print("Palindrome")
+else:
+    print("Not a Palindrome")`,
+sampleInput:"madam",
+sampleOutput:"Palindrome"
+},
+{
+title:"License Plate Format",
+desc:"Check whether the entered license plate follows the format 2 letters, 2 digits, 2 letters, 4 digits.",
+code:`import re
+
+plate = input("Enter license plate: ")
+pattern = r"^[A-Z]{2}[0-9]{2}[A-Z]{2}[0-9]{4}$"
+
+if re.match(pattern, plate):
+    print("Valid License Plate")
+else:
+    print("Invalid License Plate")`,
+sampleInput:"KA05AB1234",
+sampleOutput:"Valid License Plate"
+},{
+title:"Student Details, Total and Percentage",
+desc:"Read student name, USN and three subject marks, then calculate total and percentage.",
+code:`name = input("Enter student name: ")
+usn = input("Enter USN: ")
+
+m1 = float(input("Enter subject 1 marks: "))
+m2 = float(input("Enter subject 2 marks: "))
+m3 = float(input("Enter subject 3 marks: "))
+
+total = m1 + m2 + m3
+percentage = total / 3
+
+print("Student Name:", name)
+print("USN:", usn)
+print("Total Marks:", total)
+print("Percentage:", percentage, "%")`,
+sampleInput:"Suhas\n1CR24IS003\n85\n90\n80",
+sampleOutput:"Student Name: Suhas\nUSN: 1CR24IS003\nTotal Marks: 255.0\nPercentage: 85.0 %"
+},
+{
+title:"Senior Citizen by Birth Year",
+desc:"Calculate age from birth year and check whether the person is a senior citizen (60 or above).",
+code:`from datetime import datetime
+
+birth_year = int(input("Enter birth year: "))
+current_year = datetime.now().year
+
+age = current_year - birth_year
+
+print("Age:", age)
+
+if age >= 60:
+    print("Senior Citizen")
+else:
+    print("Not a Senior Citizen")`,
+sampleInput:"1960",
+sampleOutput:"Age: 66\nSenior Citizen"
+},
+{
+title:"Fibonacci Sequence of N Terms",
+desc:"Print the Fibonacci sequence for the requested number of terms.",
+code:`n = int(input("Enter number of terms: "))
+
+a, b = 0, 1
+
+for i in range(n):
+    print(a, end=" ")
+    a, b = b, a + b`,
+sampleInput:"7",
+sampleOutput:"0 1 1 2 3 5 8"
+},
+{
+title:"Factorial and Binomial Coefficient",
+desc:"Create a factorial function and use it to calculate NCr.",
+code:`def factorial(n):
+    result = 1
+    for i in range(1, n + 1):
+        result *= i
+    return result
+
+n = int(input("Enter n: "))
+r = int(input("Enter r: "))
+
+if n >= 0 and r >= 0 and r <= n:
+    ncr = factorial(n) // (factorial(r) * factorial(n - r))
+    print("Binomial Coefficient =", ncr)
+else:
+    print("Invalid values")`,
+sampleInput:"5\n2",
+sampleOutput:"Binomial Coefficient = 10"
+},{
+title:"Mean, Variance and Standard Deviation",
+desc:"Calculate the mean, population variance and standard deviation of N numbers.",
+code:`import math
+
+n = int(input("Enter number of values: "))
+numbers = []
+
+for i in range(n):
+    numbers.append(float(input("Enter value: ")))
+
+mean = sum(numbers) / n
+
+variance = sum((x - mean) ** 2 for x in numbers) / n
+
+std_dev = math.sqrt(variance)
+
+print("Mean =", mean)
+print("Variance =", variance)
+print("Standard Deviation =", std_dev)`,
+sampleInput:"4\n2\n4\n6\n8",
+sampleOutput:"Mean = 5.0\nVariance = 5.0\nStandard Deviation = 2.23606797749979"
+},
+{
+title:"Frequency of Each Digit",
+desc:"Count how many times each digit occurs in a multi-digit number.",
+code:`number = input("Enter a number: ")
+
+frequency = {}
+
+for digit in number:
+    if digit.isdigit():
+        frequency[digit] = frequency.get(digit, 0) + 1
+
+for digit in sorted(frequency):
+    print(digit, ":", frequency[digit])`,
+sampleInput:"122333",
+sampleOutput:"1 : 1\n2 : 2\n3 : 3"
+},
+{
+title:"Top 10 Most Frequent Words in a Text File",
+desc:"Read a text file and display its 10 most frequent words.",
+code:`from collections import Counter
+import re
+
+filename = input("Enter filename: ")
+
+with open(filename, "r") as file:
+    text = file.read().lower()
+
+words = re.findall(r"\\b[a-z]+\\b", text)
+frequency = Counter(words)
+
+for word, count in frequency.most_common(10):
+    print(word, ":", count)`,
+sampleInput:"sample.txt (containing: apple banana apple mango banana apple)",
+sampleOutput:"apple : 3\nbanana : 2\nmango : 1"
+},
+{
+title:"Leap Year",
+desc:"Check whether a given year is a leap year.",
+code:`year = int(input("Enter year: "))
+
+if (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0):
+    print("Leap Year")
+else:
+    print("Not a Leap Year")`,
+sampleInput:"2024",
+sampleOutput:"Leap Year"
+},{
+title:"Check Whether Three Numbers Form a Triangle",
+desc:"Check whether three positive side lengths can form a triangle.",
+code:`a = float(input("Enter first side: "))
+b = float(input("Enter second side: "))
+c = float(input("Enter third side: "))
+
+if a > 0 and b > 0 and c > 0 and a + b > c and a + c > b and b + c > a:
+    print("Valid Triangle")
+else:
+    print("Not a Valid Triangle")`,
+sampleInput:"3\n4\n5",
+sampleOutput:"Valid Triangle"
+},
+{
+title:"Salary Hike Based on Job Level",
+desc:"Apply the hike: level 3 = 15%, level 4 = 7%, level 5 = 5%, invalid level = 0%.",
+code:`salary = float(input("Enter current salary: "))
+level = int(input("Enter job level: "))
+
+if level == 3:
+    hike = 0.15
+elif level == 4:
+    hike = 0.07
+elif level == 5:
+    hike = 0.05
+else:
+    hike = 0
+
+new_salary = salary + salary * hike
+
+print("Hike Percentage:", hike * 100, "%")
+print("Updated Salary:", new_salary)`,
+sampleInput:"50000\n3",
+sampleOutput:"Hike Percentage: 15.0 %\nUpdated Salary: 57500.0"
+},
+{
+title:"Product of Three Positive Integers",
+desc:"Read three positive integers and calculate their product.",
+code:`a = int(input("Enter first positive integer: "))
+b = int(input("Enter second positive integer: "))
+c = int(input("Enter third positive integer: "))
+
+if a > 0 and b > 0 and c > 0:
+    product = a * b * c
+    print("Product =", product)
+else:
+    print("Enter positive integers only")`,
+sampleInput:"2\n3\n4",
+sampleOutput:"Product = 24"
+},
+{
+title:"Menu-Driven Calculator",
+desc:"Perform addition, subtraction, multiplication or division using a menu.",
+code:`print("1. Addition")
+print("2. Subtraction")
+print("3. Multiplication")
+print("4. Division")
+
+choice = int(input("Enter your choice: "))
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+
+if choice == 1:
+    print("Result =", a + b)
+elif choice == 2:
+    print("Result =", a - b)
+elif choice == 3:
+    print("Result =", a * b)
+elif choice == 4:
+    if b != 0:
+        print("Result =", a / b)
+    else:
+        print("Cannot divide by zero")
+else:
+    print("Invalid choice")`,
+sampleInput:"1\n10\n5",
+sampleOutput:"Result = 15.0"
+}
+ ];
+
+const pythonContainer = document.getElementById("p2Questions");
+const pythonSearch = document.getElementById("pythonSearch");
+
+function renderPythonQuestions() {
+    const searchText = pythonSearch.value.toLowerCase().trim();
+    const filteredQuestions = pythonQuestions.filter(q =>
+        q.title.toLowerCase().includes(searchText) ||
+        q.desc.toLowerCase().includes(searchText)
+    );
+
+    pythonContainer.innerHTML = filteredQuestions.map(q => `
+        <article class="question-card">
+            <div class="card-top">
+                <div>
+                    <h3>${escapeHTML(q.title)}</h3>
+                    <p>${escapeHTML(q.desc)}</p>
+                </div>
+                <span class="tag medium">Python</span>
+            </div>
+            <button class="solution-btn" type="button" onclick="toggleSolution(this)">Show Solution</button>
+            <div class="solution">
+                <h4>Complete Python Program</h4>
+                <pre><code>${escapeHTML(q.code)}</code></pre>
+                <h4>Sample Input</h4>
+                <div class="sample">${escapeHTML(q.sampleInput)}</div>
+                <h4>Sample Output</h4>
+                <div class="sample">${escapeHTML(q.sampleOutput)}</div>
+            </div>
+        </article>
+    `).join("");
+
+    if (filteredQuestions.length === 0) {
+        pythonContainer.innerHTML = "<p class=\"empty\" style=\"display:block\">No Python questions found.</p>";
+    }
+}
+
+pythonSearch.addEventListener("input", renderPythonQuestions);
+renderPythonQuestions();
+</script>
+</body>
+</html>
